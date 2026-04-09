@@ -1,5 +1,22 @@
 <main>
-  <button (click)="test()">Testar mock</button>
+  <p>Total: {{ store.total() }}</p>
+
+  <button (click)="addVehicle()">Adicionar veículo</button>
+  <button (click)="updateFirst()">Atualizar primeiro</button>
+  <button (click)="removeFirst()">Remover primeiro</button>
+
+  <p *ngIf="store.error()">{{ store.error() }}</p>
+
+  <hr />
+
+  <ul>
+    <li *ngFor="let v of store.vehicles()">
+      {{ v.modelo }} - {{ v.marca }} ({{ v.ano }}) <br />
+      Placa: {{ v.placa }} <br />
+      Chassi: {{ v.chassi }} <br />
+      Renavam: {{ v.renavam }}
+    </li>
+  </ul>
 </main>
 
 <router-outlet />
