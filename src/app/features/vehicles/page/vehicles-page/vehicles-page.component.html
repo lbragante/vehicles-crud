@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-slate-50">
+    <div class="max-w-6xl mx-auto p-6">
+        <div class="mb-10 flex items-start justify-between gap-4">
+
+            <div>
+                <h1 class="tracking-[-.04em] text-2xl font-bold text-indigo-500 sm:text-3xl text-balance">
+                    Cadastro de Veículos
+                </h1>
+
+                <p class="mt-2 flex flex-wrap items-center gap-3 text-lg text-slate-500 text-balance">
+                    Visão geral de todos os ativos da frota.
+
+                    <span
+                        class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-sm shadow-slate-950/5">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                            Total
+                        </span>
+
+                        <span class="text-xs font-bold text-slate-600">
+                            {{ store.total() }}
+                        </span>
+                    </span>
+                </p>
+            </div>
+
+            <button
+                class="rounded-md bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-400"
+                (click)="openCreate()">
+                Cadastrar
+            </button>
+
+        </div>
+
+        @if (store.error()) {
+        <div class="bg-red-50 border border-red-200 text-red-600 p-4 rounded-md mb-6">
+            {{ store.error() }}
+        </div>
+        }
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @for (v of store.vehicles(); track v.id) {
+            <app-vehicle-card [vehicle]="v" (edit)="openEdit($event)" (remove)="confirmDelete($event)" />
+            }
+        </div>
+    </div>
+</div>

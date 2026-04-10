@@ -1,0 +1,178 @@
+<div class="space-y-5">
+
+  <div>
+    <label
+      for="placa"
+      class="text-xs font-semibold tracking-wide text-slate-500"
+    >
+      Placa
+    </label>
+
+    <input
+      id="placa"
+      mask="AAA-0A00"
+      class="uppercase mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+      [formControl]="form.controls.placa"
+      placeholder="ABC1D23 ou ABC1234"
+      autocomplete="off"
+      [attr.aria-invalid]="form.controls.placa.touched && form.controls.placa.invalid"
+      [attr.aria-describedby]="(form.controls.placa.touched && form.controls.placa.invalid) ? 'placa-error' : null"
+    />
+
+    @if (form.controls.placa.touched && form.controls.placa.invalid) {
+      <p
+        id="placa-error"
+        class="mt-1 text-xs font-medium text-red-600"
+        role="alert"
+      >
+        Placa inválida.
+      </p>
+    }
+  </div>
+
+  <div>
+    <label
+      for="chassi"
+      class="text-xs font-semibold tracking-wide text-slate-500"
+    >
+      Chassi
+    </label>
+
+    <input
+      id="chassi"
+      class="mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+      [formControl]="form.controls.chassi"
+      autocomplete="off"
+      [attr.aria-invalid]="form.controls.chassi.touched && form.controls.chassi.invalid"
+      [attr.aria-describedby]="(form.controls.chassi.touched && form.controls.chassi.invalid) ? 'chassi-error' : null"
+    />
+
+    @if (form.controls.chassi.touched && form.controls.chassi.invalid) {
+      <p
+        id="chassi-error"
+        class="mt-1 text-xs font-medium text-red-600"
+        role="alert"
+      >
+        Chassi obrigatório (mín. 10).
+      </p>
+    }
+  </div>
+
+  <div>
+    <label
+      for="renavam"
+      class="text-xs font-semibold tracking-wide text-slate-500"
+    >
+      Renavam
+    </label>
+
+    <input
+      id="renavam"
+      class="mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+      [formControl]="form.controls.renavam"
+      autocomplete="off"
+      [attr.aria-invalid]="form.controls.renavam.touched && form.controls.renavam.invalid"
+      [attr.aria-describedby]="(form.controls.renavam.touched && form.controls.renavam.invalid) ? 'renavam-error' : null"
+    />
+
+    @if (form.controls.renavam.touched && form.controls.renavam.invalid) {
+      <p
+        id="renavam-error"
+        class="mt-1 text-xs font-medium text-red-600"
+        role="alert"
+      >
+        Renavam inválido (11 dígitos).
+      </p>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+    <div>
+      <label
+        for="marca"
+        class="text-xs font-semibold tracking-wide text-slate-500"
+      >
+        Marca
+      </label>
+
+      <input
+        id="marca"
+        class="mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+        [formControl]="form.controls.marca"
+        autocomplete="off"
+        [attr.aria-invalid]="form.controls.marca.touched && form.controls.marca.invalid"
+        [attr.aria-describedby]="(form.controls.marca.touched && form.controls.marca.invalid) ? 'marca-error' : null"
+      />
+
+      @if (form.controls.marca.touched && form.controls.marca.invalid) {
+        <p
+          id="marca-error"
+          class="mt-1 text-xs font-medium text-red-600"
+          role="alert"
+        >
+          Marca obrigatória (mín. 2).
+        </p>
+      }
+    </div>
+
+    <div>
+      <label
+        for="modelo"
+        class="text-xs font-semibold tracking-wide text-slate-500"
+      >
+        Modelo
+      </label>
+
+      <input
+        id="modelo"
+        class="mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+        [formControl]="form.controls.modelo"
+        autocomplete="off"
+        [attr.aria-invalid]="form.controls.modelo.touched && form.controls.modelo.invalid"
+        [attr.aria-describedby]="(form.controls.modelo.touched && form.controls.modelo.invalid) ? 'modelo-error' : null"
+      />
+
+      @if (form.controls.modelo.touched && form.controls.modelo.invalid) {
+        <p
+          id="modelo-error"
+          class="mt-1 text-xs font-medium text-red-600"
+          role="alert"
+        >
+          Modelo obrigatório (mín. 2).
+        </p>
+      }
+    </div>
+
+  </div>
+
+  <div>
+    <label
+      for="ano"
+      class="text-xs font-semibold tracking-wide text-slate-500"
+    >
+      Ano
+    </label>
+
+    <input
+      id="ano"
+      type="number"
+      class="mt-1 w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/20"
+      [formControl]="form.controls.ano"
+      autocomplete="off"
+      [attr.aria-invalid]="form.controls.ano.touched && form.controls.ano.invalid"
+      [attr.aria-describedby]="(form.controls.ano.touched && form.controls.ano.invalid) ? 'ano-error' : null"
+    />
+
+    @if (form.controls.ano.touched && form.controls.ano.invalid) {
+      <p
+        id="ano-error"
+        class="mt-1 text-xs font-medium text-red-600"
+        role="alert"
+      >
+        Ano inválido.
+      </p>
+    }
+  </div>
+
+</div>
