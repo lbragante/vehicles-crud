@@ -18,8 +18,7 @@ export class VehiclesPage implements OnInit {
   store = inject(VehiclesStore);
   drawer = inject(DrawerService);
   confirmDialog = inject(ConfirmDialogService);
-
-  constructor(private plateFormatter: PlateFormatterService) {}
+  plateFormatter = inject(PlateFormatterService);
 
   ngOnInit() {
     this.store.load();

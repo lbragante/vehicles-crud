@@ -1,5 +1,6 @@
 <main class="relative">
     <router-outlet />
+    <app-toast />
 
     @if (loading.isLoading() > 0) {
     <div class="fixed inset-0 bg-black/30 z-[100] flex items-center justify-center">

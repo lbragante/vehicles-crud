@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { inject, Pipe, PipeTransform } from '@angular/core';
 import { PlateFormatterService } from '../services/plate-formatter.service';
 
 @Pipe({
@@ -7,7 +7,7 @@ import { PlateFormatterService } from '../services/plate-formatter.service';
 })
 export class PlateFormatPipe implements PipeTransform {
 
-    constructor(private plateFormatter: PlateFormatterService) { }
+    plateFormatter = inject(PlateFormatterService);    
 
     transform(value: string | null | undefined): string {
         return this.plateFormatter.format(value);

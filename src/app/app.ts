@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { VehiclesStore } from './core/store/vehicles.store';
 import { CommonModule } from '@angular/common';
 import { LoadingService } from './core/services/loading.service';
 import { Spinner } from './shared/ui/spinner/spinner.component';
+import { Toast } from './shared/ui/toast/toast.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, Spinner],
+  imports: [RouterOutlet, CommonModule, Spinner, Toast],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

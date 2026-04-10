@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Vehicle } from '../models/vehicle.model';
+import { environment } from '../../../environments/environment';
 
 
 function randomDelay() {
+    if (!environment.enableMockDelay) return 0;
     return 400 + Math.random() * 700;
 }
 

@@ -1,0 +1,36 @@
+<div class="fixed bottom-4 left-1/2 z-[9999] flex w-[320px] -translate-x-1/2 flex-col gap-3">
+  @for (t of toastService.toasts(); track t.id) {
+    <div
+      class="flex items-start justify-between gap-4 rounded-md border p-4 shadow shadow-slate-950/5 animate-fade-in"
+      [ngClass]="{
+        'bg-green-50 border-green-200 text-green-900': t.type === 'success',
+        'bg-red-50 border-red-200 text-red-900': t.type === 'error',
+        'bg-blue-50 border-blue-200 text-blue-900': t.type === 'info'
+      }"
+    >
+      <div class="flex flex-col gap-1">
+        <p class="text-sm font-semibold leading-snug">
+          {{ t.type === 'success' ? 'Sucesso' : t.type === 'error' ? 'Erro' : 'Informação' }}
+        </p>
+
+        <p class="text-sm text-slate-600 leading-snug"
+           [ngClass]="{
+             'text-green-700': t.type === 'success',
+             'text-red-700': t.type === 'error',
+             'text-blue-700': t.type === 'info'
+           }"
+        >
+          {{ t.message }}
+        </p>
+      </div>
+
+      <button
+        class="rounded-md p-2 text-slate-600 transition hover:bg-black/5 hover:text-slate-900"
+        (click)="toastService.remove(t.id)"
+        aria-label="Fechar notificação"
+      >
+        <iconify-icon icon="hugeicons:cancel-01"></iconify-icon>
+      </button>
+    </div>
+  }
+</div>
