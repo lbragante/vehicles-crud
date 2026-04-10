@@ -20,7 +20,21 @@
 
 @layer components {
     .drawer-panel {
-        background: #fff;
+        background: white;
+        height: 100vh;
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+        animation: slideIn 0.15s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0.6;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
     }
 }

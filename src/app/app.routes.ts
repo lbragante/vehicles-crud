@@ -4,4 +4,5 @@ import { VehiclesPage } from './features/vehicles/page/vehicles-page/vehicles-pa
 export const routes: Routes = [
     { path: '', redirectTo: 'veiculos', pathMatch: 'full' },
     { path: 'veiculos', component: VehiclesPage },
+    { path: '**', redirectTo: 'veiculos' }
 ];

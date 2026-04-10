@@ -7,7 +7,7 @@
                     Cadastro de Veículos
                 </h1>
 
-                <p class="mt-2 flex flex-wrap items-center gap-3 text-lg text-slate-500 text-balance">
+                <p class="mt-2 flex flex-wrap items-center gap-3 text-md sm:text-lg text-slate-500 text-balance">
                     Visão geral de todos os ativos da frota.
 
                     <span
@@ -23,11 +23,13 @@
                 </p>
             </div>
 
+            @if (store.vehicles().length > 0) {
             <button
-                class="rounded-md bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-400"
+                class="rounded-md bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-600"
                 (click)="openCreate()">
                 Cadastrar
             </button>
+            }
 
         </div>
 
@@ -37,10 +39,35 @@
         </div>
         }
 
+        @if (store.vehicles().length === 0) {
+        <div
+            class="flex flex-col items-center justify-center text-center p-10 rounded-2xl border border-dashed border-gray-300 bg-gray-50">
+
+            <div
+                class="w-16 h-16 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 text-3xl mb-4">
+                <iconify-icon icon="hugeicons:car-05"></iconify-icon>
+            </div>
+
+            <h2 class="text-xl font-semibold text-slate-900">
+                Nenhum veículo cadastrado
+            </h2>
+
+            <p class="text-slate-500 mt-2 max-w-md">
+                Você ainda não cadastrou nenhum veículo. Clique no botão abaixo e adicione o primeiro agora mesmo.
+            </p>
+
+            <button
+                class="rounded-md bg-indigo-500 mt-6 px-4 py-2.5 text-lg font-medium text-white shadow-sm transition hover:bg-indigo-600"
+                (click)="openCreate()">
+                Comece a cadastrar
+            </button>
+        </div>
+        } @else {
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             @for (v of store.vehicles(); track v.id) {
             <app-vehicle-card [vehicle]="v" (edit)="openEdit($event)" (remove)="confirmDelete($event)" />
             }
         </div>
+        }
     </div>
 </div>
