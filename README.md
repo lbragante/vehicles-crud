@@ -1,59 +1,179 @@
 # VehiclesCrud
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Este projeto foi gerado usando Angular CLI versão 21.2.7.
 
-## Development server
+---
 
-To start a local development server, run:
+## Visão geral da arquitetura
 
-```bash
-ng serve
+Este projeto adota uma arquitetura baseada em *feature-based* combinada com:
+
+- Store reativa com Angular Signals
+- Camada de API mockada em memória
+- Serviços globais reutilizáveis (loading, toast, formatação das placas)
+- Separação clara entre domínio, UI e infraestrutura
+- Com comportamento realista (loading, delay, erro)
+
+---
+
+## Estrutura de pastas
+
+```
+app
+├── core
+│   ├── models
+│   ├── pipes
+│   ├── services
+│   └── store
+├── features
+│   └── vehicles
+└── shared
+    └── ui
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Modelo de domínio
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Vehicle
 
-```bash
-ng generate component component-name
+```ts
+export type Vehicle = {
+    id: string;
+    placa: string;
+    chassi: string;
+    renavam: string;
+    modelo: string;
+    marca: string;
+    ano: number;
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## Store (VehiclesStore)
+
+Store baseado em Angular Signals.
+
+### Responsabilidades
+
+- Gerenciar estado de veículos
+- Gerenciar estado de erro
+- Executar ações CRUD
+- Centralizar feedback de UI
+
+### Implementação
+
+```ts
+private _vehicles = signal<Vehicle[]>([]);
+private _error = signal<string | null>(null);
+
+vehicles = this._vehicles.asReadonly();
+error = this._error.asReadonly();
+
+total = computed(() => this._vehicles().length);
 ```
 
-## Building
+### Decisões arquiteturais
 
-To build the project run:
+#### Signals ao invés de NgRx
 
-```bash
-ng build
+- Menos boilerplate
+- Reatividade nativa do Angular moderno
+- Suficiente para CRUD
+- Código mais simples e legível
+
+#### Store com responsabilidades ampliadas
+
+O store também:
+- chama API
+- controla loading
+- dispara toasts
+
+---
+
+## API Mock (VehicleApiMock)
+
+API em memória simulando back-end.
+
+### Funcionalidades
+
+- CRUD completo
+- Delay simulado
+- Erros opcionais
+- Clonagem segura com structuredClone
+
+### Exemplo
+
+```ts
+async list(): Promise<Vehicle[]> {
+    await this.sleep();
+    return structuredClone(this.vehicles);
+}
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Decisão
 
-## Running unit tests
+Essa abordagem permite:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Desenvolvimento sem back-end
+- Simulação de rede real
+- Teste de loading/error states
 
-```bash
-ng test
+---
+
+## Environment
+
+### Development
+
+```ts
+export const environment = {
+    production: false,
+    enableMockDelay: true,
+};
 ```
 
-## Running end-to-end tests
+### Production
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```ts
+export const environment = {
+    production: true,
+    enableMockDelay: false,
+};
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Decisão
 
-## Additional Resources
+- `enableMockDelay` simula latência
+- melhora testes de UX
+- removido em produção
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## Tratamento de erros
+
+- Store captura erros da API
+- API simula falhas reais
+- ToastService exibe mensagens
+
+---
+
+## Loading
+
+Controlado por LoadingService:
+
+- Spinner global
+- UX consistente
+- Evita duplicação de lógica
+
+---
+
+## Toasts
+
+ToastService centraliza feedback:
+
+- sucesso
+- erro
+- desacoplado da UI
+
+---
